@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  book-pricer:
+    build: .
+    container_name: book-pricer
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+    # Optional: Uncomment to run in development mode with hot reload (requires volume mount of src)
+    # command: npm run dev
+    # volumes:
+    #   - .:/app
+    #   - /app/node_modules
